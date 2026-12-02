@@ -17,7 +17,7 @@ const groupedByInterests = asyncHandler(async (req, res) => {
       $group: {
         _id: '$interests',
         count: { $sum: 1 },
-        users: { $push: { _id: '$_id', name: '$name', email: '$email' } },
+        users: { $push: { _id: '$_id', name: '$name' } },
       },
     },
     // Sort interest groups alphabetically
@@ -80,7 +80,6 @@ const getUserPosts = asyncHandler(async (req, res) => {
       $project: {
         _id: 1,
         name: 1,
-        email: 1,
         posts: 1,
         total: { $ifNull: [{ $arrayElemAt: ['$postCount.n', 0] }, 0] },
       },
@@ -93,7 +92,7 @@ const getUserPosts = asyncHandler(async (req, res) => {
 
   const doc = result[0];
   return res.json({
-    user: { _id: doc._id, name: doc.name, email: doc.email },
+    user: { _id: doc._id, name: doc.name },
     ...formatPaginatedResponse(doc.posts, doc.total, { page, limit }),
   });
 });
