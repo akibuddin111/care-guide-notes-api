@@ -13,19 +13,60 @@ const password = z
   .min(8, 'Password must be at least 8 characters')
   .max(72, 'Password must be at most 72 characters');
 
+const nameSchema = z
+  .string({ message: 'Name must be a string' })
+  .trim()
+  .min(1, 'Name is required')
+  .max(100, 'Name must be at most 100 characters');
+
+const roleSchema = z.enum(['user', 'admin'], {
+  message: 'Role must be either user or admin',
+});
+
+const interestsSchema = z
+  .array(
+    z
+      .string({ message: 'Each interest must be a string' })
+      .trim()
+      .toLowerCase()
+      .min(1, 'Interest cannot be empty')
+      .max(50, 'Interest must be at most 50 characters')
+  )
+  .max(20, 'Maximum 20 interests allowed')
+  .transform((arr) => [...new Set(arr)]);
+
 const registerSchema = z.object({
-  name: z
-    .string({ message: 'Name must be a string' })
-    .trim()
-    .min(1, 'Name is required')
-    .max(100, 'Name must be at most 100 characters'),
+  name: nameSchema,
   email,
   password,
-  interests: z
-    .array(z.string({ message: 'Each interest must be a string' }).trim().max(50))
-    .max(20, 'Maximum 20 interests allowed')
-    .optional(),
+  interests: interestsSchema.optional(),
 });
+
+const createUserSchema = z.object({
+  name: nameSchema,
+  email,
+  password,
+  role: roleSchema.optional().default('user'),
+  interests: interestsSchema.optional(),
+});
+
+const updateUserSchema = z
+  .object({
+    name: nameSchema.optional(),
+    email: email.optional(),
+    role: roleSchema.optional(),
+    interests: interestsSchema.optional(),
+    password: password.optional(),
+  })
+  .refine(
+    (data) =>
+      data.name !== undefined ||
+      data.email !== undefined ||
+      data.role !== undefined ||
+      data.interests !== undefined ||
+      data.password !== undefined,
+    { message: 'At least one field is required' }
+  );
 
 const loginSchema = z.object({
   email,
@@ -97,6 +138,8 @@ module.exports = {
   password,
   registerSchema,
   loginSchema,
+  createUserSchema,
+  updateUserSchema,
   createNoteSchema,
   updateNoteSchema,
 };
