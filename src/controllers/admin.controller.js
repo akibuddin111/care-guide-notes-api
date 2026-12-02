@@ -9,7 +9,7 @@ const listUsers = asyncHandler(async (req, res) => {
 
   const [users, total] = await Promise.all([
     User.find().sort({ _id: -1 }).skip(skip).limit(limit).lean(),
-    User.countDocuments(),
+    User.estimatedDocumentCount(),
   ]);
 
   return res.json(formatPaginatedResponse(users, total, { page, limit }));
@@ -92,7 +92,7 @@ const listAllNotes = asyncHandler(async (req, res) => {
       .limit(limit)
       .populate('owner', 'name email')
       .lean(),
-    Note.countDocuments(),
+    Note.estimatedDocumentCount(),
   ]);
 
   return res.json(formatPaginatedResponse(notes, total, { page, limit }));

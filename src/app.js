@@ -14,13 +14,18 @@ app.set('trust proxy', 1);
 
 app.use(helmet());
 
+const allowedOrigins = env.corsOrigin
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
 const corsOptions = {
   origin(origin, callback) {
     // Allow non-browser clients (curl, server-to-server) with no Origin header
     if (!origin) {
       return callback(null, true);
     }
-    if (env.corsOrigin && origin === env.corsOrigin) {
+    if (allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
     if (env.nodeEnv !== 'production' && /^http:\/\/localhost(:\d+)?$/.test(origin)) {
