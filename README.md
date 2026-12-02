@@ -2,9 +2,9 @@
 
 A REST API for a note-taking platform with JWT authentication and role-based access control (user and admin), built with Node.js, Express, and MongoDB (Mongoose).
 
-- **Frontend repository:** `<FRONTEND_REPO_URL>`
-- **Live frontend:** `<LIVE_FRONTEND_URL>`
-- **Live API:** `<LIVE_API_URL>` (health check: `<LIVE_API_URL>/api/health`)
+- **Frontend repository:** `https://github.com/akibuddin111/care-guide-notes-web`
+- **Live frontend:** https://care-guide-notes-web.vercel.app/
+- **Live API:** `https://care-guide-notes-api.vercel.app/api` (health check: `<LIVE_API_URL>/api/health`)
 
 > The backend runs as a serverless function on Vercel, so the first request after a quiet period may be slightly slower.
 
