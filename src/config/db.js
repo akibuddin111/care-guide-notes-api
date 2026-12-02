@@ -14,7 +14,9 @@ async function connectDB() {
   }
 
   if (!cached.promise) {
-    cached.promise = mongoose.connect(env.mongodbUri).then((m) => m);
+    cached.promise = mongoose
+      .connect(env.mongodbUri, { serverSelectionTimeoutMS: 5000 })
+      .then((m) => m);
   }
 
   try {
