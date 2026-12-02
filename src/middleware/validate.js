@@ -105,6 +105,14 @@ const updateNoteSchema = z
     message: 'At least one field (title or content) is required',
   });
 
+const createPostSchema = z.object({
+  content: z
+    .string({ message: 'Content must be a string' })
+    .trim()
+    .min(1, 'Content is required')
+    .max(2000, 'Content must be at most 2000 characters'),
+});
+
 function validateObjectId(paramName = 'id') {
   return (req, res, next) => {
     const value = req.params[paramName];
@@ -142,4 +150,5 @@ module.exports = {
   updateUserSchema,
   createNoteSchema,
   updateNoteSchema,
+  createPostSchema,
 };
