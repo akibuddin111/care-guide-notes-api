@@ -44,6 +44,14 @@ userSchema.statics.hashPassword = function hashPassword(plain) {
   return bcrypt.hash(plain, BCRYPT_ROUNDS);
 };
 
+userSchema.set('toJSON', {
+  transform(doc, ret) {
+    delete ret.passwordHash;
+    delete ret.__v;
+    return ret;
+  },
+});
+
 // Supports login lookup by email and enforces email uniqueness
 userSchema.index({ email: 1 }, { unique: true });
 
